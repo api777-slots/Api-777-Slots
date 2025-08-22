@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111, #222, #111);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .topbar {
+      width: 100%;
+      background: #222;
+      padding: 15px 0;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    .topbar img {
+      height: 60px;
+    }
+
+    /* Container form full screen */
+    .form-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 10px;
+    }
+
+    /* Form */
+    .form {
+      background: #222;
+      padding: 25px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .form h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: gold;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+      color: black;
+    }
+    button:hover {
+      background: orange;
+    }
+
+    /* Link login */
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 15px;
+    }
+    .login-link a {
+      color: gold;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Notifikasi container */
+    .notif-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1000;
+      max-width: 300px;
+    }
+
+    /* Notifikasi item */
+    .notif {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      opacity: 0;
+      transform: translateX(100%);
+      animation: slideIn 0.5s forwards;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .notif.error { background: crimson; }
+    .notif.success { background: seagreen; }
+
+    .notif i {
+      font-size: 18px;
+    }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; transform: translateX(100%); }
+    }
+
+    /* Captcha box */
+    .captcha-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0;
+      gap: 10px;
+    }
+
+    .captcha-box input {
+      flex: 2;
+      border: none;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 15px;
+    }
+
+    .captcha-box #captchaText {
+      flex: 1;
+      text-align: center;
+      background: linear-gradient(135deg, #ff9800, #ffc107);
+      color: #111;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 10px;
+      border-radius: 6px;
+      letter-spacing: 2px;
+      user-select: none;
+    }
+
+    /* Checkbox */
+    .check-group {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .check-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .check-group input {
+      width: auto;
+      margin: 0;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <img src="logo.png" alt="Logo">
+  </div>
+
+  <!-- Container form -->
+  <div class="form-container">
+    <div class="form">
+      <h2>Daftar</h2>
+      <input type="text" id="usernameInput" placeholder="Masukkan Username" required>
+      <input type="password" id="passwordInput" placeholder="Masukkan Password" required>
+      <input type="password" id="repasswordInput" placeholder="Ulangi Password" required>
+      <input type="email" id="emailInput" placeholder="Email (opsional)">
+      <input type="tel" id="phoneInput" placeholder="No. Telepon (opsional)">
+<h3>Bank Info</h3>
+<select id="bankInput">
+  <option value="">Pilih Bank</option>
+  <option value="Dana">Dana</option>
+  <option value="Ovo">Ovo</option>
+  <option value="Gopay">Gopay</option>
+  <option value="BRI">BRI</option>
+  <option value="BNI">BNI</option>
+  <option value="BCA">BCA</option>
+  <option value="BTN">BTN</option>
+  <option value="CIMB">CIMB</option>
+  <option value="Mandiri">Mandiri</option>
+  <option value="BSI">BSI</option>
+</select>
+      
+      <input type="text" id="namaRekInput" placeholder="Nama Rekening" required>
+      <input type="text" id="noRekInput" placeholder="Nomor Rekening" required>
+      
+      <!-- Captcha -->
+      <div class="captcha-box">
+        <input type="text" id="captchaInput" placeholder="Masukkan kode verifikasi">
+        <span id="captchaText"></span>
+      </div>
+
+      <!-- Checkbox -->
+      <div class="check-group">
+        <label><input type="checkbox" id="agreePolicy"> Saya setuju dengan kebijakan yang berlaku.</label>
+        <label><input type="checkbox" id="ageConfirm"> Saya sudah berusia 18+</label>
+      </div>
+      
+      <button onclick="daftar()">Daftar</button>
+      
+      <div class="login-link">
+        <span>Sudah punya akun? <a href="index.html">Klik di sini</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container Notifikasi -->
+  <div class="notif-container" id="notifContainer"></div>
+
+  <script>
+    function generateCaptcha() {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      let captcha = "";
+      for (let i = 0; i < 4; i++) {
+        captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById("captchaText").textContent = captcha;
+      return captcha;
+    }
+    let captchaCode = generateCaptcha();
+
+    function showNotif(msg, type = "error") {
+      const container = document.getElementById("notifContainer");
+      if (container.children.length >= 5) {
+        container.removeChild(container.firstChild);
+      }
+      const notif = document.createElement("div");
+      notif.className = "notif " + type;
+      notif.innerHTML = (type === "success" ? '<i class="fa fa-check-circle"></i>' : '<i class="fa fa-times-circle"></i>') + msg;
+      container.appendChild(notif);
+      setTimeout(() => {
+        notif.style.animation = "fadeOut 0.5s forwards";
+        setTimeout(() => {
+          if (notif.parentNode) notif.parentNode.removeChild(notif);
+        }, 500);
+      }, 3000);
+    }
+
+    function daftar() {
+      const username = document.getElementById("usernameInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      const repassword = document.getElementById("repasswordInput").value;
+      const email = document.getElementById("emailInput").value;
+      const phone = document.getElementById("phoneInput").value;
+      const bank = document.getElementById("bankInput").value;
+      const namaRek = document.getElementById("namaRekInput").value.trim();
+      const noRek = document.getElementById("noRekInput").value.trim();
+      const captchaInput = document.getElementById("captchaInput").value.trim();
+      const agreePolicy = document.getElementById("agreePolicy").checked;
+      const ageConfirm = document.getElementById("ageConfirm").checked;
+
+      if (username === "" || password === "" || repassword === "" || namaRek === "" || noRek === "" || bank === "") {
+        showNotif(" Harap isi semua bidang wajib!", "error");
+        return;
+      }
+      if (password !== repassword) {
+        showNotif(" Password tidak sesuai!", "error");
+        return;
+      }
+      if (captchaInput !== captchaCode) {
+        showNotif(" Kode verifikasi salah!", "error");
+        captchaCode = generateCaptcha();
+        return;
+      }
+      if (!agreePolicy) {
+        showNotif(" Anda harus setuju dengan kebijakan!", "error");
+        return;
+      }
+      if (!ageConfirm) {
+        showNotif(" Anda harus berusia 18+!", "error");
+        return;
+      }
+
+      localStorage.setItem("username", username);
+      localStorage.setItem("password", password); 
+      localStorage.setItem("email", email);
+      localStorage.setItem("phone", phone);
+      localStorage.setItem("bank", bank);
+      localStorage.setItem("namaRek", namaRek);
+      localStorage.setItem("noRek", noRek);
+      localStorage.setItem("saldo", "0");
+
+      showNotif(" Pendaftaran berhasil!", "success");
+      setTimeout(() => {
+        window.location.href = "s&k.html";
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

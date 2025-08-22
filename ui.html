@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kotak Promo dengan Sidebar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      padding-bottom: 80px; /* biar konten gak ketutup navbar */
+    }
+
+    /* Topbar */
+    .topbar {
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 19px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .menu-icon {
+      font-size: 40px; /* lebih besar */
+      cursor: pointer;
+      background: gold;      /* warna emas */
+      padding: 5px 10px;     /* beri ruang biar kotak */
+      border-radius: 5px;    /* radius sudut 5px */
+      color: white;          /* ikon biar kontras */
+    }
+
+    .logo {
+      height: 50px; /* logo lebih besar */
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 260px;
+      height: 100%;
+      background: #333;
+      padding: 20px;
+      transition: right 0.3s ease;
+      z-index: 1001;
+    }
+
+    .sidebar.active {
+      right: 0;
+    }
+
+    .close-btn {
+      font-size: 40px;
+      color: white;
+      float: right;
+      cursor: pointer;
+    }
+
+    .sidebar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 60px;
+    }
+
+    .sidebar-item {
+      background: #444;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .sidebar-item:hover {
+      background: #555;
+    }
+
+    .sidebar-item i {
+      font-size: 26px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* Username + Saldo */
+/* User Info */
+.user-info {
+  margin: 5px 20px 20px; 
+  padding: 15px;
+  
+  border-radius: 10px;
+  background: #222;
+  text-align: left;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column; /* biar username di atas saldo */
+  gap: 10px;
+}
+
+.user-info .username {
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+}
+
+.user-info .saldo {
+  font-size: 15px;
+  font-weight: bold;
+  color: green;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-info .saldo i {
+  cursor: pointer;
+  color: white;
+}
+
+    /* Section Title */
+    .section-title {
+      text-align: left;
+      font-size: 22px;
+      margin: 20px 20px 10px;
+      font-weight: bold;
+      color: white;
+    }
+
+    /* Grid Konten */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3×3 */
+      gap: 15px;
+      padding: 20px;
+      background: #222;
+    }
+
+    .card {
+      position: relative;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      color: black;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .image-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .label {
+      position: absolute;
+      top: 15px;
+      left: -35px;
+      background: red;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 5px 40px;
+      transform: rotate(-45deg);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .card-title {
+      text-align: center;
+      padding: 8px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    /* Navbar bawah */
+    .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to right, orange, gold);
+      display: flex;
+      justify-content: space-around;
+      padding: 15px 0;
+      z-index: 1000;
+    }
+
+    .nav-item {
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .nav-item i {
+      font-size: 24px;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .horizontal-menu { display:flex; overflow-x:auto; gap:10px; margin-top:90px; padding:10px 0; }
+.horizontal-menu button {
+  white-space:nowrap; background:#333; border:none; color:#fff;
+  padding:10px 16px; border-radius:20px; font-size:14px; cursor:pointer; flex-shrink:0; transition:background 0.3s;
+}
+.horizontal-menu button:hover { background:gold; }
+
+.credit-text { margin-top: 20px; color: white; font-size: 14px; text-align: center; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <i class="fas fa-bars menu-icon" onclick="openSidebar()"></i>
+    <img src="logo.png" alt="Logo" class="logo">
+    <div style="width:40px"></div> <!-- spasi biar seimbang -->
+  </div>
+
+<div class="horizontal-menu">
+  <button onclick="goToPage('MT.html')">News</button>
+  <button onclick="goToPage('https://wl1.loobygameshub.com/slot-lobby/?data=145c060048e8549566d7e53485f100d95a58f67870b02d280ebafe980ce2711247cc37ee2d010700e1b3a7b3e143d0f5f0a6f8885c5f10a99bc8f9d7a65c206a5819c5b916e48425f7ba1eb154ea9ff2d482e5da30218f70c3bea7708ecae9e2a68a5ed6d8eb20c47dbde61b999d94759d16bb0ce3a61d79046758221bb9191d368d6bf7caf9ea269032c111bfde7b49858716c4725ab1b05278a17ab3176c98a3d3249f7a76d014a8924bb86ad5d12d0af1374ff5b2aecef8364272ba4cdf99dc8e02c86b7b9f9f664f6404e510a7040da8277f2efa9ae84dfe9acefaf085d8b6a33255e458d3e51eb06a8bf6ed199080ad7d15debdd82f2cbba9ca5a8242acea9c8248a3dd941efe80589f675e080145a4f0d112d3d4966d1283375cd067f234ed6b1a956204c9b78eecc7897a1fdf3890875be4c77f8afdbe61ebdd0e817d3ad8200cc3a377ef0c8e9f4ed93f4aab5afe4fe46250ef090d201a7343913fa98d0731b2eaa37dde3475e366a1b9cf50b5a9a357b5b22691198c2555ab4d38a8d371cce8766ff9658dc27b7d3bd1be509c29cd5ea812d9a3434562f5ade795a6e13c235b745dc958e168b69e292ed2342459bf5e933b98d5cfa05bb018af4565edd7b041b4df0a18987348c91e14f32232627d1370a10064ce876959a218af14b0d8c43d8abec5e15862f37402998b642ca2946a544313a7ae19e3281b7751da734ad6334812bea939d4533a54629397b271503de33c8d643a25d74c238cae7919e128879b97ae2c628ae95dc67e97a560bfe9376a3cad9f6e9a3036fc54a84c0f3a1d9e61eff86881f733465879481eb655fadbd21c1a4416d9a81318376629cca93d191f34e19d2c9bfcfec44ac12ca0b1b1a19a1e5d6888198a3a32b775b83d75af413240ef5c25f521121d4d6ea98580bd90f0dcc2031d68381c64977898e425e1dabbdff1745250c23b4132e8f1234c01a0378e51ae008679d02f8c2c5655c234ce338f686f6f98dc3c56965e229dd3b98d44ba28d1852fcf8e7ebb23830e9d6977f46a35d7bd80f1761b7b7b43236e3b41e265e03417cfced091ba227c374c2d5814337a9fe48a7a16e9dd6cde182e8ddb425610174e759ffedcb268a8210d29985c4560da63b53803855339cba0b5cc750a6afeba92216f12fd40978b29cc9734335f14336903beb06cf641d281be07ed88c57530352af76c6f672926c32084d1ab3e0fedd3fb5d2b69f9e94fe456b7f84325c4211bd658561ae8a96a3963ee056ae1bf13d28ae4f3fd0ed03d48ae4261c5d4732c4ba147b701f34ded07993cc15f27d5dd7011a49dc6a01f93a9e88cd9337e0cd1618c23aad4cddb53d927a6873a0f870dfb6bb20de7b94c28da0640208d5d8316db1b53575d34efd7fe485287400b589964c412ce20a89a94e4e82e0d50b29dcd156ed4a1c77e7d88dbfa24d06d92e920ec73cf679ce87c7380f6b20cbf8a68d50f40faa373c767d3ee036754bcda3d17a89172eb7a30c721533df639dff480e14e879ceaf05d952240e63afc2af6eda2f0c8cfb8a34d351874180593fe5eb2ab41b8165e51106aeef73cbcd5a6cca873f8e2277a811c454d4d0caf3345fe5ed081d4e0b359e671934b67bcf616031909436290d4d5deb1059e1b9fb1ec22bc5f4e044b5d725c0847')">Slots</button>
+  <button onclick="goToPage('MT.html')">Fishing</button>
+  <button onclick="goToPage('MT.html')">Arche</button>
+  <button onclick="goToPage('MT.html')">Olahraga</button>
+  <button onclick="goToPage('MT.html')">Togel</button>
+  <button onclick="goToPage('s&k.html')">S&K</button>
+</div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <span class="close-btn" onclick="closeSidebar()">&times;</span>
+    <div class="sidebar-grid">
+      <a href="rtp.html" class="sidebar-item"><i class="fas fa-chart-line"></i>RTP</a>
+      <a href="dompet.html" class="sidebar-item"><i class="fas fa-wallet"></i>Dompet</a>
+      <a href="info.html" class="sidebar-item"><i class="fas fa-info-circle"></i>Info</a>
+      <a href="inbox.html" class="sidebar-item"><i class="fas fa-inbox"></i>Inbox</a>
+      <a href="akun.html" class="sidebar-item"><i class="fas fa-user"></i>Akun</a>
+      <a href="daftar.html" class="sidebar-item" onclick="logout()">
+  <i class="fas fa-sign-out-alt"></i>Logout
+</a>
+    </div>
+  </div>
+
+  <!-- User Info -->
+<!-- User Info -->
+<div class="user-info">
+  <div class="user-details">
+    <div class="username">Username: <span id="username">Guest</span></div>
+    <div class="saldo">Saldo: <span id="saldo">0</span> 
+      <i class="fas fa-sync" onclick="refreshSaldo()"></i>
+    </div>
+  </div>
+</div>
+
+  <!-- Konten -->
+  <h2 class="section-title">PG SOFT</h2>
+  <div class="grid">
+    <a href="game1.html" class="card"><div class="image-container"><span class="label">PG Soft</span><img src="2.jpg"></div><div class="card-title"> Mahjong Ways 1</div></a>
+    <a href="2.html" class="card"><div class="image-container"><span class="label">PG Soft</span><img src="1.jpg"></div><div class="card-title">Mahjong Ways 2</div></a>
+    <a href="game3.html" class="card"><div class="image-container"><span class="label">PG Soft</span><img src="3.jpg"></div><div class="card-title">Wild Bounty Showdown</div></a>
+    <a href="game4.html" class="card"><div class="image-container"><span class="label">PG Soft</span><img src="4.jpg"></div><div class="card-title">Wild Bandito</div></a>
+    <a href="game5.html" class="card"><div class="image-container"><span class="label">PG Soft</span><img src="5.jpg"></div><div class="card-title">Treasures Of Aztec</div></a>
+    <a href="game6.html" class="card"><div class="image-container"><span class="label">PG Soft</span><img src="6.jpg"></div><div class="card-title">Museum Mistery</div></a>
+    <a href="game7.html" class="card"><div class="image-container"><span class="label">PG Soft</span><img src="7.jpg"></div><div class="card-title">Geisha's Revenge</div></a>
+    <a href="game8.html" class="card"><div class="image-container"><span class="label">PG Soft</span><img src="8.jpg"></div><div class="card-title">Fortune Dragon</div></a>
+    <a href="game9.html" class="card"><div class="image-container"><span class="label">PG Soft</span><img src="9.jpg"></div><div class="card-title">Rio Fantasia</div></a>
+  </div>
+
+  <h2 class="section-title">PRAGMATIC PLAY</h2>
+  <div class="grid">
+    <a href="game10.html" class="card"><div class="image-container"><span class="label">Pragmatic</span><img src="MahjongWins3.jpg"></div><div class="card-title">Mahjong Wins 3</div></a>
+    <a href="game11.html" class="card"><div class="image-container"><span class="label">Pragmatic</span><img src="Sweet Bonanza.jpg"></div><div class="card-title">Sweet Bonanza</div></a>
+    <a href="game12.html" class="card"><div class="image-container"><span class="label">Pragmatic</span><img src="Get Of Olympus.jpg"></div><div class="card-title">Get Of Olympus</div></a>
+    <a href="game13.html" class="card"><div class="image-container"><span class="label">Promo</span><img src="22.jpg"></div><div class="card-title">Mahjong Wins 2</div></a>
+    <a href="game14.html" class="card"><div class="image-container"><span class="label">Pragmatic</span><img src="23.jpg"></div><div class="card-title">Mahjong Wins</div></a>
+    <a href="game15.html" class="card"><div class="image-container"><span class="label">Pragmatic</span><img src="24.jpg"></div><div class="card-title">Starlight princess</div></a>
+    <a href="game16.html" class="card"><div class="image-container"><span class="label">Free Spin</span><img src="25.jpg"></div><div class="card-title">Sweet Bonanza</div></a>
+    <a href="game17.html" class="card"><div class="image-container"><span class="label">Pragmatic</span><img src="26.jpg"></div><div class="card-title">Leprechaun Riches</div></a>
+    <a href="game18.html" class="card"><div class="image-container"><span class="label">Free Spin</span><img src="27.jpg"></div><div class="card-title">Luky Neko</div></a>
+  </div>
+
+<!-- Section Togel Baru -->
+<div class="togel-section">
+  <h2>Togel</h2>
+  <div class="togel-grid">
+    <a href="togel1.html" class="togel-box" id="togel1">
+      <div class="title">KINGKONG 4D</div>
+      <div class="timer">00:00:00</div>
+    </a>
+    <a href="togel2.html" class="togel-box" id="togel2">
+      <div class="title">5D TOTO MACU</div>
+      <div class="timer">00:00:00</div>
+    </a>
+    <a href="togel3.html" class="togel-box" id="togel3">
+      <div class="title">SINGAPORE</div>
+      <div class="timer">00:00:00</div>
+    </a>
+    <a href="togel4.html" class="togel-box" id="togel4">
+      <div class="title">IQOU</div>
+      <div class="timer">00:00:00</div>
+    </a>
+    <a href="togel5.html" class="togel-box" id="togel5">
+      <div class="title">BURMA</div>
+      <div class="timer">00:00:00</div>
+    </a>
+    <a href="togel6.html" class="togel-box" id="togel6">
+      <div class="title">PHILIPPINES</div>
+      <div class="timer">00:00:00</div>
+    </a>
+        <a href="togel4.html" class="togel-box" id="togel4">
+      <div class="title">ARIES</div>
+      <div class="timer">00:00:00</div>
+    </a>
+    <a href="togel5.html" class="togel-box" id="togel5">
+      <div class="title">QWERI</div>
+      <div class="timer">00:00:00</div>
+    </a>
+    <a href="togel6.html" class="togel-box" id="togel6">
+      <div class="title">GEMINI</div>
+      <div class="timer">00:00:00</div>
+    </a>
+  </div>
+</div>
+
+<style>
+.togel-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none; /* hilangkan underline link */
+  color: #fff;
+  background: linear-gradient(145deg,#333,#111);
+  border: 2px solid gold;
+  border-radius: 12px;
+  height: 120px;
+  font-weight: bold;
+  font-size: 18px;
+  text-align: center;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.togel-box:hover {
+  transform: scale(1.05);
+  background: #gold;
+}
+</style>
+
+<style>
+/* Section Togel Baru */
+.togel-section {
+  margin: 20px auto;
+  max-width: 900px;
+  width: 95%;
+}
+
+.togel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  justify-content: center;
+}
+
+.togel-box {
+  background: linear-gradient(145deg,#333,#111);
+  border: 2px solid #gold;
+  border-radius: 12px;
+  height: 120px;
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  font-size: 18px;
+  text-align: center;
+}
+
+.togel-box:hover { transform: scale(1.05); background: gold; }
+
+.togel-box .title { font-size: 16px; margin-bottom:5px; }
+.togel-box .timer { font-size: 14px; color:#ffeb3b; }
+</style>
+
+<script>
+// Timer acak: 10, 12, 24 jam
+const togelTimers = [
+  {id:"togel1", seconds: [4,02,00]},
+  {id:"togel2", seconds: [10,12,24]},
+  {id:"togel3", seconds: [10,12,20]},
+  {id:"togel4", seconds: [10,12,24]},
+  {id:"togel5", seconds: [12,12,24]},
+  {id:"togel6", seconds: [42,12,24]}
+];
+
+// Set waktu acak
+togelTimers.forEach(obj => {
+  const randomHour = obj.seconds[Math.floor(Math.random()*obj.seconds.length)];
+  obj.secondsLeft = randomHour * 3600;
+});
+
+// Update timer tiap detik
+function updateTogelTimers(){
+  togelTimers.forEach(obj => {
+    const h = String(Math.floor(obj.secondsLeft/3600)).padStart(2,'0');
+    const m = String(Math.floor((obj.secondsLeft%3600)/60)).padStart(2,'0');
+    const s = String(obj.secondsLeft%60).padStart(2,'0');
+    document.querySelector(`#${obj.id} .timer`).textContent = `${h}:${m}:${s}`;
+    if(obj.secondsLeft>0) obj.secondsLeft--;
+  });
+  setTimeout(updateTogelTimers,1000);
+}
+
+updateTogelTimers();
+</script>
+
+  <div class="credit-text">
+    © 2014-2025 Cair88. Copyrights 18+
+  </div>
+</div>
+
+  <!-- Navbar bawah -->
+  <div class="navbar">
+    <a href="ui.html" class="nav-item"><i class="fas fa-home"></i>Beranda</a>
+    <a href="dompet.html" class="nav-item"><i class="fas fa-wallet"></i>Deposit</a>
+    <a href="https://my.livechatinc.com/chats" class="nav-item"><i class="fas fa-comments"></i>Live Chat</a>
+    <a href="akun.html" class="nav-item"><i class="fas fa-user"></i>Akun</a>
+  </div>
+
+  <script>
+    function openSidebar() {
+      document.getElementById("sidebar").classList.add("active");
+    }
+    function closeSidebar() {
+      document.getElementById("sidebar").classList.remove("active");
+    }
+
+    // Ambil data dari localStorage (diset dari daftar.html)
+    window.onload = function() {
+      const user = localStorage.getItem("username") || "Guest";
+      const saldo = localStorage.getItem("saldo") || "0";
+      document.getElementById("username").textContent = user;
+      document.getElementById("saldo").textContent = saldo;
+    };
+
+    // Refresh saldo (dummy random)
+    function refreshSaldo() {
+      let newSaldo = Math.floor(Math.random() * 0);
+      document.getElementById("saldo").textContent = newSaldo;
+      localStorage.setItem("saldo", newSaldo);
+    }
+
+  function openSidebar() {
+    document.getElementById("sidebar").classList.add("active");
+  }
+  function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("active");
+  }
+
+  // Ambil data dari localStorage (diset dari daftar.html)
+  window.onload = function() {
+    const user = localStorage.getItem("username") || "Guest";
+    const saldo = localStorage.getItem("saldo") || "0";
+    document.getElementById("username").textContent = user;
+    document.getElementById("saldo").textContent = saldo;
+  };
+
+  // Refresh saldo (dummy random)
+  function refreshSaldo() {
+    let newSaldo = Math.floor(Math.random() * 0);
+    document.getElementById("saldo").textContent = newSaldo;
+    localStorage.setItem("saldo", newSaldo);
+  }
+
+  // **Fungsi pindah halaman untuk horizontal menu**
+  function goToPage(page) {
+    window.location.href = page;
+  }
+  </script>
+
+</body>
+</html>

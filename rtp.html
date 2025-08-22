@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTP Live</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      padding: 20px;
+    }
+
+    h1 {
+      color: gold;
+      margin-bottom: 20px;
+    }
+
+    /* Button Login & Daftar */
+    .top-buttons {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+    }
+
+    .top-buttons a {
+      text-decoration: none;
+      background: gold;
+      color: #111;
+      padding: 8px 14px;
+      margin-left: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .top-buttons a:hover {
+      background: #d4af37;
+    }
+
+    /* Filter Area */
+    .filter-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    select, input[type="text"] {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid gold;
+      background: #222;
+      color: white;
+    }
+
+    input[type="text"]::placeholder {
+      color: #aaa;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      background: #222;
+      border: 2px solid gold;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-bottom: 8px;
+    }
+
+    .percentage {
+      font-weight: bold;
+      font-size: 16px;
+      margin: 5px 0;
+      padding: 5px;
+      border-radius: 6px;
+    }
+
+    .low { background: #660000; color: #ff4d4d; }
+    .medium { background: #665500; color: #ffeb3b; }
+    .high { background: #004d00; color: #4dff4d; }
+
+    .game-name {
+      margin-top: 5px;
+      font-size: 14px;
+      color: gold;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Button Login & Daftar -->
+  <div class="top-buttons">
+    <a href="login.html">Login</a>
+    <a href="daftar.html">Daftar</a>
+  </div>
+
+  <h1>RTP Live</h1>
+
+  <!-- Filter -->
+  <div class="filter-area">
+    <select>
+      <option>PG Soft</option>
+      <option>Pragmatic Play</option>
+      <option>GG Soft</option>
+    </select>
+    <input type="text" id="search" placeholder="Cari game...">
+  </div>
+
+  <div class="grid" id="gameGrid">
+
+    <!-- 20 Kotak Game -->
+    <div class="card">
+      <img src="1.jpg" alt="Game 1">
+      <div class="percentage high">96.01%</div>
+      <div class="game-name">Mahjong Ways 2</div>
+    </div>
+
+    <div class="card">
+      <img src="2.jpg" alt="Game 2">
+      <div class="percentage high">98.92%</div>
+      <div class="game-name">Mahjong Ways 1</div>
+    </div>
+
+    <div class="card">
+      <img src="3.jpg" alt="Game 3">
+      <div class="percentage high">84.21%</div>
+      <div class="game-name">Wild Bounty Shoutdown</div>
+    </div>
+
+    <div class="card">
+      <img src="4.jpg" alt="Game 4">
+      <div class="percentage low">41.00%</div>
+      <div class="game-name">Wild Bandito</div>
+    </div>
+
+    <div class="card">
+      <img src="5.jpg" alt="Game 5">
+      <div class="percentage medium">68.24%</div>
+      <div class="game-name">Treasures Of Aztec</div>
+    </div>
+
+    <div class="card">
+      <img src="6.jpg" alt="Game 6">
+      <div class="percentage low">26.98%</div>
+      <div class="game-name">Museum Mistery</div>
+    </div>
+
+    <div class="card">
+      <img src="7.jpg" alt="Game 7">
+      <div class="percentage high">87.83%</div>
+      <div class="game-name">Gesha's Revenge</div>
+    </div>
+
+    <div class="card">
+      <img src="8.jpg" alt="Game 8">
+      <div class="percentage low">27.23%</div>
+      <div class="game-name">Fortune Dragon</div>
+    </div>
+
+    <div class="card">
+      <img src="9.jpg" alt="Game 9">
+      <div class="percentage low">66.40%</div>
+      <div class="game-name">Rio Fortuna</div>
+    </div>
+
+    <div class="card">
+      <img src="10.jpg" alt="Game 10">
+      <div class="percentage low">30.22%</div>
+      <div class="game-name">Chash Mania</div>
+    </div>
+
+    <div class="card">
+      <img src="11.jpg" alt="Game 11">
+      <div class="percentage medium">63.64%</div>
+      <div class="game-name">Queen Of Bounty</div>
+    </div>
+
+    <div class="card">
+      <img src="12.jpg" alt="Game 12">
+      <div class="percentage high">85.55%</div>
+      <div class="game-name">Dragon Hatch</div>
+    </div>
+
+    <div class="card">
+      <img src="13.jpg" alt="Game 13">
+      <div class="percentage low">15.22%</div>
+      <div class="game-name">Anubis Wrath</div>
+    </div>
+
+    <div class="card">
+      <img src="14.jpg" alt="Game 14">
+      <div class="percentage low">10.21%</div>
+      <div class="game-name">Jurassic Kingdom</div>
+    </div>
+
+    <div class="card">
+      <img src="15.jpg" alt="Game 15">
+      <div class="percentage high">82.92%</div>
+      <div class="game-name">Choolate Deluxe</div>
+    </div>
+
+    <div class="card">
+      <img src="16.jpg" alt="Game 16">
+      <div class="percentage low">45.11%</div>
+      <div class="game-name">Doomsday Rampage</div>
+    </div>
+
+    <div class="card">
+      <img src="17.jpg" alt="Game 17">
+      <div class="percentage low">33.99%</div>
+      <div class="game-name">Deadman's Riches</div>
+    </div>
+
+    <div class="card">
+      <img src="18.jpg" alt="Game 18">
+      <div class="percentage low">42.00%</div>
+      <div class="game-name">Chiky Run</div>
+    </div>
+
+    <div class="card">
+      <img src="19.jpg" alt="Game 19">
+      <div class="percentage low">18.92%</div>
+      <div class="game-name">Captain's Bounty</div>
+    </div>
+
+    <div class="card">
+      <img src="20.jpg" alt="Game 20">
+      <div class="percentage medium">72.97%</div>
+      <div class="game-name">Treasure Fortune</div>
+    </div>
+
+  </div>
+
+  <script>
+    // Fungsi filter berdasarkan input
+    document.getElementById('search').addEventListener('input', function() {
+      let query = this.value.toLowerCase();
+      let cards = document.querySelectorAll('.card');
+
+      cards.forEach(card => {
+        let name = card.querySelector('.game-name').textContent.toLowerCase();
+        if (name.includes(query)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

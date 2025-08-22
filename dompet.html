@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir - Dompet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      background: #111;
+      color: white;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 19px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    .menu-icon {
+      font-size: 40px;
+      cursor: pointer;
+      background: gold;
+      padding: 5px 10px;
+      border-radius: 5px;
+      color: white;
+    }
+    .logo { height:50px; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 260px;
+      height: 100%;
+      background: #333;
+      padding: 20px;
+      transition: right 0.3s ease;
+      z-index: 1001;
+    }
+    .sidebar.active { right:0; }
+    .close-btn {
+      font-size:40px;
+      color:white;
+      float:right;
+      cursor:pointer;
+    }
+    .sidebar-grid {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:20px;
+      margin-top:60px;
+    }
+    .sidebar-item {
+      background:#444;
+      padding:20px;
+      text-align:center;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.2s;
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+    }
+    .sidebar-item:hover { background:#555; }
+    .sidebar-item i {
+      font-size:26px;
+      display:block;
+      margin-bottom:8px;
+    }
+
+    /* Navbar bawah */
+    .navbar {
+      position: fixed;
+      bottom:0;
+      left:0;
+      right:0;
+      background: linear-gradient(to right, orange, gold);
+      display:flex;
+      justify-content: space-around;
+      padding:15px 0;
+      z-index:1000;
+    }
+    .nav-item {
+      text-align:center;
+      color:white;
+      text-decoration:none;
+      font-size:15px;
+      font-weight:bold;
+    }
+    .nav-item i {
+      font-size:24px;
+      display:block;
+      margin-bottom:5px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin: 100px 20px 20px;
+      gap: 10px;
+    }
+    .tab {
+      flex: 1;
+      padding: 15px;
+      text-align: center;
+      border-radius: 10px;
+      background: gold;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      position: relative;
+    }
+    .tab.active {
+      background: gold;
+      color: white;
+    }
+    .tab i {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 22px;
+    }
+
+    /* Dot indikator */
+    .status-dot {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot-green { background: limegreen; }
+    .dot-red { background: crimson; }
+
+    /* Info box */
+    .info-box {
+      background: #222;
+      margin: 15px;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-item span:first-child { font-weight: bold; }
+
+    /* Input jumlah */
+    .jumlah-box {
+      margin: 20px;
+      background: #222;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .jumlah-box input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    /* Button */
+    .btn {
+      margin: 20px;
+      width: calc(100% - 40px);
+      padding: 12px;
+      background: linear-gradient(90deg, gold, orange);
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+      color: white;
+    }
+    .btn:hover { opacity: 0.9; }
+
+    /* Notifikasi */
+    .notif-container {
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      z-index:2000;
+    }
+    .notif {
+      padding:12px 18px;
+      border-radius:8px;
+      color:white;
+      font-weight:bold;
+      min-width:200px;
+      opacity:0;
+      transform:translateX(120%);
+      transition:0.5s;
+    }
+    .notif.show { opacity:1; transform:translateX(0); }
+    .notif.success { background:seagreen; }
+    .notif.error { background:crimson; }
+    
+    .copy-btn {
+  margin-left: 8px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 5px;
+  background: gold;
+  color: #111;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.copy-btn:hover { background: orange; color: white; }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <i class="fas fa-bars menu-icon" onclick="toggleSidebar()"></i>
+    <img src="logo.png" alt="Logo" class="logo">
+    <div style="width:40px"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+    <div class="sidebar-grid">
+      <a href="rtp.html" class="sidebar-item"><i class="fas fa-chart-line"></i>RTP</a>
+      <a href="dompet.html" class="sidebar-item"><i class="fas fa-wallet"></i>Dompet</a>
+      <a href="info.html" class="sidebar-item"><i class="fas fa-info-circle"></i>Info</a>
+      <a href="inbox.html" class="sidebar-item"><i class="fas fa-inbox"></i>Inbox</a>
+      <a href="akun.html" class="sidebar-item"><i class="fas fa-user"></i>Akun</a>
+      <a href="daftar.html" class="sidebar-item"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" id="tabBank" onclick="selectTab('bank')">
+      <i class="fa-solid fa-landmark"></i> Bank
+      <span class="status-dot dot-green"></span>
+    </div>
+    <div class="tab" id="tabQris" onclick="selectTab('qris')">
+      <i class="fa-solid fa-qrcode"></i> QRIS
+      <span class="status-dot dot-red"></span>
+    </div>
+  </div>
+
+  <!-- Konten Bank -->
+  <div id="bankContent">
+    <div class="info-box">
+      <div class="info-item"><span>Nama Bank</span><span id="bank"></span></div>
+      <div class="info-item"><span>Nama Rekening</span><span id="namaRek"></span></div>
+      <div class="info-item"><span>No. Rekening</span><span id="noRek"></span></div>
+    </div>
+
+<!-- Info box (ganti bagian DANA Anda dengan ini) -->
+<div class="info-box">
+  <div class="info-item"><span>Nama Bank</span><span>DANA</span></div>
+  <div class="info-item"><span>Nama Rekening</span><span>No name</span></div>
+  <div class="info-item">
+    <span>No. Rekening</span>
+    <span style="display:flex; align-items:center; gap:8px;">
+      <span id="rekDana">083166597997</span>
+      <button type="button" class="copy-btn" onclick="copyRek('rekDana', this)" aria-label="Copy nomor rekening">
+        <i class="fas fa-copy"></i>
+      </button>
+    </span>
+  </div>
+</div>
+
+<!-- Tambahkan/replace CSS untuk tombol copy -->
+<style>
+.copy-btn {
+  margin-left: 8px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: gold;
+  color: #111;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.copy-btn:hover { background: orange; color: white; }
+.copy-btn:disabled { opacity: 0.6; cursor: default; }
+.copy-btn i { font-size:16px; }
+</style>
+
+<!-- Skrip copy (ganti fungsi copyRek lama Anda dengan ini) -->
+<script>
+function copyRek(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) { showNotif("Elemen tidak ditemukan", "error"); return; }
+  const text = el.textContent.trim();
+  if (!text) { showNotif("Nomor kosong!", "error"); return; }
+
+  // Coba Clipboard API modern dulu
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      flashCopied(btn);
+      showNotif("Nomor rekening berhasil dicopy!", "success");
+    }).catch(() => {
+      // jika gagal (mis. permission), gunakan fallback
+      fallbackCopyText(text, btn);
+    });
+  } else {
+    // fallback untuk browser lama atau insecure context
+    fallbackCopyText(text, btn);
+  }
+}
+
+function fallbackCopyText(text, btn) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";  // prevent scrolling to bottom
+  textarea.style.left = "-9999px";
+  document.body.appendChild(textarea);
+  textarea.select();
+  textarea.setSelectionRange(0, textarea.value.length);
+  try {
+    const successful = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    if (successful) {
+      flashCopied(btn);
+      showNotif("Nomor rekening berhasil dicopy!", "success");
+    } else {
+      showNotif("Gagal menyalin (browser tidak mendukung)", "error");
+    }
+  } catch (err) {
+    document.body.removeChild(textarea);
+    showNotif("Gagal menyalin!", "error");
+  }
+}
+
+function flashCopied(btn) {
+  if (!btn) return;
+  const icon = btn.querySelector("i");
+  const originalClass = icon ? icon.className : null;
+  if (icon) icon.className = "fas fa-check";
+  btn.disabled = true;
+  setTimeout(() => {
+    if (icon && originalClass) icon.className = originalClass;
+    btn.disabled = false;
+  }, 1600);
+}
+</script>
+
+  <!-- Input jumlah -->
+  <div class="jumlah-box">
+    <label>Jumlah</label>
+    <input type="number" id="jumlahInput" value="0" min="0">
+  </div>
+
+  <!-- Button -->
+  <button class="btn" onclick="submitForm()">Kirim</button>
+
+  <!-- Navbar bawah -->
+  <div class="navbar">
+    <a href="ui.html" class="nav-item"><i class="fas fa-home"></i>Beranda</a>
+    <a href="dompet.html" class="nav-item"><i class="fas fa-wallet"></i>Deposit</a>
+    <a href="livechat.html" class="nav-item"><i class="fas fa-comments"></i>Live Chat</a>
+    <a href="akun.html" class="nav-item"><i class="fas fa-user"></i>Akun</a>
+  </div>
+
+  <!-- Container Notifikasi -->
+  <div class="notif-container" id="notifContainer"></div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    let currentTab = "bank";
+    function selectTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabBank").classList.remove("active");
+      document.getElementById("tabQris").classList.remove("active");
+      if (tab === "bank") {
+        document.getElementById("tabBank").classList.add("active");
+        document.getElementById("bankContent").style.display = "block";
+      } else {
+        document.getElementById("tabQris").classList.add("active");
+        document.getElementById("bankContent").style.display = "none";
+      }
+    }
+
+    // Notifikasi
+    let notifQueue = [];
+    function showNotif(message, type="success") {
+      if(notifQueue.length >= 5) {
+        notifQueue.shift().remove();
+      }
+      const notif = document.createElement("div");
+      notif.className = `notif ${type}`;
+      notif.textContent = message;
+      document.getElementById("notifContainer").appendChild(notif);
+      notifQueue.push(notif);
+
+      setTimeout(()=>{ notif.classList.add("show"); }, 10);
+      setTimeout(()=>{
+        notif.classList.remove("show");
+        setTimeout(()=>{ notif.remove(); notifQueue.shift(); }, 500);
+      }, 3000);
+    }
+
+    function submitForm() {
+      const jumlah = parseInt(document.getElementById("jumlahInput").value);
+      if (!jumlah || jumlah < 10000) {
+        showNotif("Minimal deposit Rp 10.000!", "error");
+        return;
+      }
+      showNotif("Proses deposit...", "success");
+      setTimeout(() => {
+        if (currentTab === "bank") {
+          window.location.href = "bank.html";
+        } else {
+          window.location.href = "qris.html";
+        }
+      }, 1000);
+    }
+
+    // Ambil data dari localStorage
+    document.getElementById("bank").textContent = localStorage.getItem("bank") || "-";
+    document.getElementById("namaRek").textContent = localStorage.getItem("namaRek") || "-";
+    document.getElementById("noRek").textContent = localStorage.getItem("noRek") || "-";
+  </script>
+</body>
+</html>

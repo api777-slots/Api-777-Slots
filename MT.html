@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maintenance — Sedang Pemeliharaan</title>
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card:#0f0f10;
+      --gold1:#ffda79;
+      --gold2:#d4af37;
+      --muted:#cfc7b0;
+      --glass: rgba(255,255,255,0.03);
+      --radius:18px;
+      --shadow: 0 8px 30px rgba(0,0,0,0.7);
+      --glass-2: rgba(255,255,255,0.02);
+      --accent: linear-gradient(135deg, var(--gold1), var(--gold2));
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+                   Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+                   "Segoe UI Emoji", "Segoe UI Symbol";
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(212,175,55,0.06), transparent 8%),
+                  radial-gradient(900px 450px at 90% 90%, rgba(255,218,121,0.03), transparent 6%),
+                  var(--bg);
+      color: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .container{
+      width:100%;
+      max-width:980px;
+      padding:28px;
+      border-radius: calc(var(--radius) + 6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: var(--shadow);
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:24px;
+      align-items:center;
+      backdrop-filter: blur(6px) saturate(120%);
+      border: 1px solid rgba(212,175,55,0.08);
+    }
+
+    /* left - message */
+    .left {
+      padding: 28px;
+    }
+
+    .logo-row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .badge {
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(255,218,121,0.12), rgba(212,175,55,0.06));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 6px 18px rgba(212,175,55,0.06), inset 0 -8px 24px rgba(0,0,0,0.25);
+      border: 1px solid rgba(212,175,55,0.14);
+    }
+
+    .badge svg { width:34px; height:34px; filter: drop-shadow(0 2px 6px rgba(212,175,55,0.25)); }
+
+    h1{
+      font-size:22px;
+      line-height:1.1;
+      margin:0;
+      color: var(--gold1);
+      text-shadow: 0 2px 12px rgba(212,175,55,0.15);
+    }
+
+    p.lead{
+      margin:12px 0 16px 0;
+      color:var(--muted);
+      font-size:15px;
+      max-width:64ch;
+    }
+
+    /* subtle gold underline */
+    .underline{
+      height:6px;
+      width:120px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(212,175,55,0.9), rgba(255,218,121,0.6));
+      box-shadow: 0 6px 24px rgba(212,175,55,0.08);
+      margin-top:6px;
+    }
+
+    /* right - visual / status */
+    .right{
+      padding:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .pulse-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      flex-direction:column;
+    }
+
+    .orbit {
+      width:148px;
+      height:148px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background: conic-gradient(from 120deg, rgba(212,175,55,0.06), transparent 20%);
+      position:relative;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.6), inset 0 -4px 16px rgba(0,0,0,0.4);
+    }
+
+    .core{
+      width:86px;
+      height:86px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(180deg, rgba(255,250,240,0.04), rgba(255,245,215,0.02));
+      border: 1px solid rgba(212,175,55,0.18);
+      box-shadow: 0 6px 20px rgba(212,175,55,0.06), 0 2px 8px rgba(0,0,0,0.6);
+      transform: translateZ(0);
+    }
+
+    .core .dot{
+      width:22px;
+      height:22px;
+      border-radius:50%;
+      background: var(--gold2);
+      box-shadow: 0 6px 18px rgba(212,175,55,0.24), 0 0 22px rgba(212,175,55,0.12);
+      animation: glow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes glow{
+      0%{ transform: scale(0.95); filter: blur(0px); opacity:1 }
+      50%{ transform: scale(1.08); filter: blur(2px); opacity:0.95 }
+      100%{ transform: scale(0.95); filter: blur(0px); opacity:1 }
+    }
+
+    /* rotating ring */
+    .orbit::after{
+      content:"";
+      position:absolute;
+      inset:6px;
+      border-radius:50%;
+      border: 1px dashed rgba(212,175,55,0.08);
+      transform-origin:center;
+      animation: spin 8s linear infinite;
+      opacity:0.9;
+    }
+
+    @keyframes spin{
+      to{ transform: rotate(360deg) }
+    }
+
+    /* small status text and timer-like line */
+    .status{
+      text-align:center;
+      margin-top:12px;
+    }
+    .status .big{
+      font-weight:600;
+      color:var(--gold1);
+      font-size:18px;
+      letter-spacing:0.4px;
+    }
+    .status .small{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    /* loading dots under message */
+    .dots{
+      display:inline-flex;
+      gap:8px;
+      margin-top:16px;
+      align-items:center;
+    }
+
+    .dots span{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background: linear-gradient(180deg, var(--gold1), var(--gold2));
+      opacity:0.95;
+      transform: translateY(0);
+      animation: bounce 1s infinite ease-in-out;
+    }
+    .dots span:nth-child(2){ animation-delay: 0.12s }
+    .dots span:nth-child(3){ animation-delay: 0.24s }
+
+    @keyframes bounce{
+      0%, 80%, 100% { transform: translateY(0); opacity:0.85 }
+      40% { transform: translateY(-10px); opacity:1 }
+    }
+
+    /* action row */
+    .actions{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .btn {
+      padding:10px 16px;
+      border-radius:12px;
+      border: 1px solid rgba(255,255,255,0.04);
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:var(--muted);
+      font-weight:600;
+      cursor:default;
+      user-select:none;
+      font-size:14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+
+    .btn.primary{
+      background: var(--accent);
+      color: #0b0b0b;
+      border:none;
+      box-shadow: 0 12px 30px rgba(212,175,55,0.18);
+      cursor:not-allowed;
+    }
+
+    .meta {
+      margin-top:20px;
+      font-size:12px;
+      color:rgba(255,255,255,0.12);
+    }
+
+    /* small note style */
+    .note {
+      margin-top:8px;
+      color:rgba(255,255,255,0.06);
+      font-size:12px;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .container{ grid-template-columns: 1fr; padding:20px }
+      .right{ order:-1 }
+      .logo-row{ gap:10px }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="maintitle">
+    <div class="left">
+      <div class="logo-row">
+        <div class="badge" aria-hidden="true">
+          <!-- stylized shield / gear -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2L15.6 4.2L19 8L17 13L12 15L7 13L5 8L8.4 4.2L12 2Z" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FFDA79"/>
+                <stop offset="1" stop-color="#D4AF37"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div>
+          <h1 id="maintitle">Fitur ini sedang Maintance!</h1>
+          <div class="underline" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="lead">Maaf atas ketidaknyamanan — tim kami sedang melakukan pemeliharaan untuk meningkatkan performa dan pengalaman. Mohon tunggu beberapa saat. Terima kasih atas kesabaran Anda.</p>
+
+      <div class="actions" aria-hidden="true">
+        <div class="btn primary" title="Sedang maintenance">Sedang Diproses</div>
+        <div class="btn">Cek Kembali Nanti</div>
+        <div class="btn">Kontak Support</div>
+      </div>
+
+      <div class="meta">Estimasi: <strong style="color:var(--gold1)">Segera</strong> · Kami akan kembali secepatnya.</div>
+
+      <div class="note">Jika perlu, Anda dapat menyimpan halaman ini dan mengecek lagi nanti.</div>
+
+      <div style="margin-top:18px">
+        <div class="dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="right" aria-labelledby="status">
+      <div class="pulse-wrap" id="status">
+        <div class="orbit" aria-hidden="true">
+          <div class="core" role="img" aria-label="Status pemeliharaan">
+            <div class="dot"></div>
+          </div>
+        </div>
+
+        <div class="status">
+          <div class="big">Status: Maintenance</div>
+          <div class="small">Pekerjaan sedang berjalan — tim teknis memantau proses.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

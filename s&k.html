@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syarat Dan Ketemtuan</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #222;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .header {
+      background: #000;
+      text-align: center;
+      padding: 5px 1px;
+    }
+    .header img {
+      max-width: 200px;
+      height: auto;
+    }
+    .content {
+      flex: 1;
+      background: url('bg.jpg') no-repeat center center;
+      background-size: cover;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .rules {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .rules ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      background: white;
+    }
+    .buttons button {
+      flex: 1;
+      max-width: 200px;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .agree {
+      background: green;
+      color: #fff;
+    }
+    .agree:hover {
+      background: green;
+    }
+    .disagree {
+      background: red;
+      color: #fff;
+    }
+    .disagree:hover {
+      background: red;
+    }
+
+    /* Overlay Loading */
+    .loading-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 20px;
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+    }
+    .spinner {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid gold;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .loading-overlay {
+    font-size: 13px; 
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="logo.png" alt="Sempoa4D Logo">
+  </div>
+
+  <div class="content">
+    <div class="rules">
+      <ol>
+        <li>Minimal usia untuk melakukan pendaftaran dan bermain di situs ini adalah 18 tahun</li>
+        <li>Kerahasiaan password merupakan kewajiban dari setiap masing - masing member</li>
+        <li>Pengisian data pada saat mendaftar harus merupakan data yang akurat dan bisa dipertanggungjawabkan</li>
+        <li>Harap selalu memperhatikan rekening tujuan deposit AKTIF pada MENU DEPOSIT sebelum mengirimkan dana deposit, Dan selalu mengirimkan dana deposit menggunakan nominal unik seperti : Rp 25.587 atau Rp 50.356 Dsb demi kelancaran proses deposit anda.</li>
+        <li>Apabila member terindikasi melakukan kecurangan (Safety Bet) maka userID member akan diblokir secara permanen tanpa pengecualian dan saldo akan dianggap HANGUS.</li>
+        <li>Deposit dan Withdraw hanya dapat diproses ke rekening yang terdaftar di situs Api 777</li>
+        <li>Untuk semua member baru yang bermula, jika pengiriman dana deposit menggunakan MESIN EDC (ELECTRONIC DATA CAPTURE) / MESIN GESEK TUNAI akan kami proses dalam kurun waktu 1 X 24 jam terhitung dari waktu anda mengirimkan dana. Untuk pengiriman dana deposit menggunakan Internet Banking, SMS Banking, Mobile Banking Dan Mesin ATM maka akan diproses secara langsung.</li>
+        <li>Kami hanya melayani komunikasi via livechat, WhatsApp dan sosial media official Api 777 sebagai media berhubungan dengan kami. Hati-hati bila ada pihak yang mengaku sebagai pihak Api 777 yang meminta informasi atau hal tertentu lainnya yang bersifat khusus.</li>
+        <li>Kenyamanan dan kepuasan member bermain di Api 777 menjadi prioritas utama segenap tim dan pihak manajemen situs Api 777</li>
+        <li>Keputusan Api 777 adalah MUTLAK</li>
+        <li>Klik saya setuju jika anda setuju dengan semua peraturan situs yang berlaku.</li>
+        <li>Selamat bermain dan semoga beruntung!</li>
+      </ol>
+        <div class="buttons">
+    <button class="agree" onclick="goToPage('ui.html')">Saya Setuju</button>
+    <button class="disagree" onclick="goToPage('index.html')">Saya Tidak Setuju</button>
+  </div>
+    </div>
+  </div>
+
+
+
+  <!-- Overlay Loading -->
+  <div class="loading-overlay" id="loading">
+    <div class="spinner"></div>
+    <h3>Mohon Tunggu...</h3>
+  </div>
+
+  <script>
+    function goToPage(url) {
+      document.getElementById("loading").style.display = "flex";
+      setTimeout(function(){
+        window.location.href = url;
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
